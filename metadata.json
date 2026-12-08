@@ -1,0 +1,6 @@
+{
+  "name": "Sim8051",
+  "description": "Responsive 8051 microcontroller assembly programming simulator with live registers, memory inspector, and interactive hardware peripherals.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}

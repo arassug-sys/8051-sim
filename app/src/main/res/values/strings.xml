@@ -1,0 +1,30 @@
+<resources>
+    <string name="app_name">Sim8051</string>
+    <string name="action_assemble">Assemble</string>
+    <string name="action_run">Run</string>
+    <string name="action_pause">Pause</string>
+    <string name="action_step">Step</string>
+    <string name="action_reset">Reset</string>
+    <string name="editor_mode_asm">ASM Code</string>
+    <string name="editor_mode_hex">ROM Hex</string>
+    <string name="isa_search_hint">Search mnemonic, syntax, or description…</string>
+    <string name="cd_chip_logo">Sim8051 microcontroller icon</string>
+    <string name="cd_open_samples">Open sample programs</string>
+    <string name="cd_toggle_theme">Toggle dark or light lab theme</string>
+    <string name="cd_simulation_speed">Select simulation clock speed</string>
+    <string name="cd_assembler_error">Assembler diagnostic error</string>
+    <string name="cd_clear_serial">Clear UART serial output</string>
+    <string name="cd_clear_search">Clear search query</string>
+    <string name="action_new">New</string>
+    <string name="action_save">Save</string>
+    <string name="action_save_as">Save As</string>
+    <string name="action_delete">Delete</string>
+    <string name="action_cancel">Cancel</string>
+    <string name="action_discard">Discard</string>
+    <string name="action_sign_out">Sign out</string>
+    <string name="action_sign_in_google">Sign in with Google</string>
+    <string name="cd_new_program">Create new 8051 assembly program</string>
+    <string name="cd_save_program">Save current 8051 assembly program</string>
+    <string name="cd_delete_program">Delete saved 8051 assembly program</string>
+    <string name="cd_sign_out">Sign out of Google account</string>
+</resources>

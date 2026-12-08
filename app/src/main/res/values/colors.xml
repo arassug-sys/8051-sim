@@ -1,0 +1,11 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <color name="sim_blue_primary_light">#FF0E4EB5</color>
+    <color name="sim_blue_primary_dark">#FF70B0FF</color>
+    <color name="sim_blue_secondary_light">#FF00639B</color>
+    <color name="sim_blue_secondary_dark">#FF5EC9FF</color>
+    <color name="sim_blue_tertiary_light">#FF2D429E</color>
+    <color name="sim_blue_tertiary_dark">#FF9EB4FF</color>
+    <color name="sim_bg_light">#FFF2F6FF</color>
+    <color name="sim_bg_dark">#FF061021</color>
+</resources>
