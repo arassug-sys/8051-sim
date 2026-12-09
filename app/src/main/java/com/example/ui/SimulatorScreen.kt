@@ -25,8 +25,6 @@ import androidx.compose.material.icons.filled.Memory
 import androidx.compose.material.icons.outlined.Code
 import androidx.compose.material.icons.outlined.DeveloperBoard
 import androidx.compose.material.icons.outlined.Memory
-import androidx.compose.material3.AlertDialog
-import androidx.compose.material3.Button
 import androidx.compose.material3.HorizontalDivider
 import androidx.compose.material3.Icon
 import androidx.compose.material3.MaterialTheme
@@ -37,7 +35,6 @@ import androidx.compose.material3.NavigationRailItem
 import androidx.compose.material3.Scaffold
 import androidx.compose.material3.Surface
 import androidx.compose.material3.Text
-import androidx.compose.material3.TextButton
 import androidx.compose.material3.VerticalDivider
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.getValue
@@ -48,10 +45,8 @@ import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.clip
 import androidx.compose.ui.platform.testTag
-import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.unit.dp
-import com.example.R
 import com.example.ui.components.CodeEditorPane
 import com.example.ui.components.CpuRamPane
 import com.example.ui.components.DeleteProgramDialog
@@ -76,14 +71,11 @@ private enum class LayoutWidthClass {
 fun SimulatorScreen(
   uiState: SimulatorUiState,
   viewModel: SimulatorViewModel,
-  userEmail: String?,
-  onSignOut: () -> Unit,
 ) {
   var showSamplesSheet by remember { mutableStateOf(false) }
   var showSaveDialog by remember { mutableStateOf(false) }
   var showUnsavedNewDialog by remember { mutableStateOf(false) }
-  var pendingDeleteProgram by remember { mutableStateOf<Pair<String, String>?>(null) }
-  var showSignOutDialog by remember { mutableStateOf(false) }
+  var pendingDeleteProgram by remember { mutableStateOf<Pair<Long, String>?>(null) }
   var createNewAfterSave by remember { mutableStateOf(false) }
   var expandedRightIsIsa by remember { mutableStateOf(false) }
 
@@ -145,7 +137,6 @@ fun SimulatorScreen(
             onSelectSpeed = viewModel::setSpeed,
             onCycleRadix = viewModel::cycleRadix,
             onToggleTheme = viewModel::toggleTheme,
-            onRequestSignOut = { showSignOutDialog = true },
           )
           HorizontalDivider(color = MaterialTheme.colorScheme.outlineVariant)
         }
@@ -475,36 +466,6 @@ fun SimulatorScreen(
         }
       },
       onDismiss = { showUnsavedNewDialog = false },
-    )
-  }
-
-  if (showSignOutDialog) {
-    AlertDialog(
-      onDismissRequest = { showSignOutDialog = false },
-      title = { Text("Sign Out", fontWeight = FontWeight.Bold) },
-      text = {
-        Text(
-          text = userEmail?.let { "Signed in as $it.\nSign out of Sim8051?" }
-            ?: "Sign out of Sim8051?",
-          style = MaterialTheme.typography.bodyMedium,
-        )
-      },
-      confirmButton = {
-        Button(
-          onClick = {
-            showSignOutDialog = false
-            onSignOut()
-          },
-          modifier = Modifier.testTag("confirm_sign_out_button"),
-        ) {
-          Text(stringResource(R.string.action_sign_out))
-        }
-      },
-      dismissButton = {
-        TextButton(onClick = { showSignOutDialog = false }) {
-          Text(stringResource(R.string.action_cancel))
-        }
-      },
     )
   }
 }

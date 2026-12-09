@@ -21,10 +21,7 @@
     <string name="action_delete">Delete</string>
     <string name="action_cancel">Cancel</string>
     <string name="action_discard">Discard</string>
-    <string name="action_sign_out">Sign out</string>
-    <string name="action_sign_in_google">Sign in with Google</string>
     <string name="cd_new_program">Create new 8051 assembly program</string>
     <string name="cd_save_program">Save current 8051 assembly program</string>
     <string name="cd_delete_program">Delete saved 8051 assembly program</string>
-    <string name="cd_sign_out">Sign out of Google account</string>
 </resources>

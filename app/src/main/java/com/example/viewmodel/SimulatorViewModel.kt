@@ -1,9 +1,10 @@
 package com.example.viewmodel
 
+import android.app.Application
 import android.util.Log
 import androidx.compose.ui.text.TextRange
 import androidx.compose.ui.text.input.TextFieldValue
-import androidx.lifecycle.ViewModel
+import androidx.lifecycle.AndroidViewModel
 import androidx.lifecycle.viewModelScope
 import com.example.data.PreferencesRepository
 import com.example.data.ProgramRepository
@@ -18,7 +19,6 @@ import com.example.model.NumberRadix
 import com.example.model.ProgramSample
 import com.example.model.SavedProgram
 import com.example.model.SimulationSpeed
-import com.google.firebase.firestore.FirebaseFirestoreException
 import kotlinx.coroutines.CancellationException
 import kotlinx.coroutines.Job
 import kotlinx.coroutines.delay
@@ -53,7 +53,7 @@ sealed interface SavedProgramsUiState {
 data class SimulatorUiState(
   val codeValue: TextFieldValue = TextFieldValue(SamplePrograms.all.first().code),
   val selectedSampleId: String = SamplePrograms.all.first().id,
-  val activeSavedProgramId: String? = null,
+  val activeSavedProgramId: Long? = null,
   val activeProgramTitle: String = SamplePrograms.all.first().title,
   val hasUnsavedChanges: Boolean = false,
   val isCodeDirty: Boolean = false,
@@ -84,15 +84,14 @@ data class SimulatorUiState(
     } else null
 }
 
-class SimulatorViewModel(
-  private val prefsRepo: PreferencesRepository,
-  private val programRepo: ProgramRepository,
-  private val currentUserId: String,
-) : ViewModel() {
+class SimulatorViewModel @JvmOverloads constructor(
+  application: Application,
+) : AndroidViewModel(application) {
+  private val prefsRepo = PreferencesRepository(application.applicationContext)
+  private val programRepo = ProgramRepository(application.applicationContext)
   private val cpu = Cpu8051()
   private var runJob: Job? = null
   private var saveCodeJob: Job? = null
-  private var observeProgramsJob: Job? = null
 
   private val _uiState = MutableStateFlow(SimulatorUiState())
   val uiState: StateFlow<SimulatorUiState> = _uiState.asStateFlow()
@@ -115,34 +114,19 @@ class SimulatorViewModel(
       }
       assembleInternal(initialCode)
     }
-    startObservingSavedPrograms()
-  }
 
-  private fun startObservingSavedPrograms() {
-    observeProgramsJob?.cancel()
-    observeProgramsJob = viewModelScope.launch {
-      programRepo.observePrograms(currentUserId)
+    viewModelScope.launch {
+      programRepo.observePrograms()
         .map<List<SavedProgram>, SavedProgramsUiState> { SavedProgramsUiState.Success(it) }
         .catch { error ->
-          val firestoreError = generateSequence(error) { it.cause }
-            .filterIsInstance<FirebaseFirestoreException>()
-            .firstOrNull()
-          if (firestoreError == null && error is CancellationException) throw error
-          val rootError = firestoreError ?: error
-          Log.w(TAG, "Error observing saved programs", rootError)
-          emit(SavedProgramsUiState.Error(rootError.message ?: "Failed to load saved programs"))
+          if (error is CancellationException) throw error
+          Log.w(TAG, "Error observing saved programs", error)
+          emit(SavedProgramsUiState.Error(error.message ?: "Failed to load saved programs"))
         }
         .collect { state ->
           _uiState.update { it.copy(savedProgramsState = state) }
         }
     }
-  }
-
-  fun prepareSignOut() {
-    stopExecutionLoop()
-    observeProgramsJob?.cancel()
-    observeProgramsJob = null
-    saveCodeJob?.cancel()
   }
 
   fun onCodeValueChange(newValue: TextFieldValue) {
@@ -273,7 +257,7 @@ class SimulatorViewModel(
                 selectedSampleId = "custom",
                 hasUnsavedChanges = false,
                 programErrorMessage = null,
-                statusBannerMessage = "Saved '${created.title}' to cloud",
+                statusBannerMessage = "Saved '${created.title}'",
               )
             }
           },
@@ -292,7 +276,7 @@ class SimulatorViewModel(
     }
   }
 
-  fun deleteSavedProgram(programId: String, title: String) {
+  fun deleteSavedProgram(programId: Long, title: String) {
     _uiState.update { it.copy(programActionBusy = true, programErrorMessage = null) }
     viewModelScope.launch {
       val result = programRepo.deleteProgram(programId)
@@ -718,7 +702,6 @@ class SimulatorViewModel(
   override fun onCleared() {
     super.onCleared()
     stopExecutionLoop()
-    observeProgramsJob?.cancel()
   }
 
   companion object {

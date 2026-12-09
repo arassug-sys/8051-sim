@@ -21,7 +21,7 @@ import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.foundation.text.BasicTextField
 import androidx.compose.foundation.verticalScroll
 import androidx.compose.material.icons.Icons
-import androidx.compose.material.icons.filled.CloudDone
+import androidx.compose.material.icons.filled.Bookmark
 import androidx.compose.material.icons.filled.Code
 import androidx.compose.material.icons.filled.DeleteOutline
 import androidx.compose.material.icons.filled.Description
@@ -96,7 +96,7 @@ fun CodeEditorPane(
     uiState.assemblyResult.errors.associateBy { it.lineNumber }
   }
   val activeLine = uiState.activeLineNumber
-  val isSavedInCloud = uiState.activeSavedProgramId != null
+  val isSavedLocally = uiState.activeSavedProgramId != null
 
   Column(
     modifier = modifier.fillMaxSize(),
@@ -124,9 +124,9 @@ fun CodeEditorPane(
             modifier = Modifier.weight(1f),
           ) {
             Icon(
-              imageVector = if (isSavedInCloud) Icons.Filled.CloudDone else Icons.Filled.Description,
+              imageVector = if (isSavedLocally) Icons.Filled.Bookmark else Icons.Filled.Description,
               contentDescription = null,
-              tint = if (isSavedInCloud) MaterialTheme.colorScheme.primary else MaterialTheme.colorScheme.secondary,
+              tint = if (isSavedLocally) MaterialTheme.colorScheme.primary else MaterialTheme.colorScheme.secondary,
               modifier = Modifier.size(16.dp),
             )
             Text(
@@ -142,7 +142,7 @@ fun CodeEditorPane(
               modifier = Modifier.weight(1f, fill = false),
             )
             Surface(
-              color = if (isSavedInCloud) {
+              color = if (isSavedLocally) {
                 MaterialTheme.colorScheme.primaryContainer
               } else {
                 MaterialTheme.colorScheme.secondaryContainer
@@ -151,14 +151,14 @@ fun CodeEditorPane(
             ) {
               Text(
                 text = when {
-                  isSavedInCloud && uiState.hasUnsavedChanges -> "Modified"
-                  isSavedInCloud -> "Saved"
+                  isSavedLocally && uiState.hasUnsavedChanges -> "Modified"
+                  isSavedLocally -> "Saved"
                   uiState.selectedSampleId != "custom" -> "Sample"
                   else -> "Draft"
                 },
                 style = MaterialTheme.typography.labelSmall,
                 fontFamily = JetBrainsMonoFontFamily,
-                color = if (isSavedInCloud) {
+                color = if (isSavedLocally) {
                   MaterialTheme.colorScheme.onPrimaryContainer
                 } else {
                   MaterialTheme.colorScheme.onSecondaryContainer
@@ -221,13 +221,13 @@ fun CodeEditorPane(
 
           OutlinedButton(
             onClick = onRequestDeleteProgram,
-            enabled = isSavedInCloud && !uiState.programActionBusy,
+            enabled = isSavedLocally && !uiState.programActionBusy,
             colors = ButtonDefaults.outlinedButtonColors(
               contentColor = MaterialTheme.colorScheme.error,
             ),
             border = BorderStroke(
               1.dp,
-              if (isSavedInCloud) MaterialTheme.colorScheme.error.copy(alpha = 0.6f)
+              if (isSavedLocally) MaterialTheme.colorScheme.error.copy(alpha = 0.6f)
               else MaterialTheme.colorScheme.outlineVariant,
             ),
             contentPadding = androidx.compose.foundation.layout.PaddingValues(horizontal = 10.dp, vertical = 6.dp),

@@ -25,7 +25,6 @@ import androidx.compose.foundation.rememberScrollState
 import androidx.compose.foundation.shape.CircleShape
 import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.material.icons.Icons
-import androidx.compose.material.icons.automirrored.filled.Logout
 import androidx.compose.material.icons.filled.Build
 import androidx.compose.material.icons.filled.DarkMode
 import androidx.compose.material.icons.filled.FolderOpen
@@ -82,7 +81,6 @@ fun StudioHeader(
   onSelectSpeed: (SimulationSpeed) -> Unit,
   onCycleRadix: () -> Unit,
   onToggleTheme: () -> Unit,
-  onRequestSignOut: () -> Unit,
   modifier: Modifier = Modifier,
 ) {
   var showSpeedMenu by remember { mutableStateOf(false) }
@@ -210,17 +208,6 @@ fun StudioHeader(
             Icon(
               imageVector = if (uiState.darkTheme) Icons.Filled.LightMode else Icons.Filled.DarkMode,
               contentDescription = stringResource(R.string.cd_toggle_theme),
-              tint = MaterialTheme.colorScheme.onSurfaceVariant,
-            )
-          }
-
-          IconButton(
-            onClick = onRequestSignOut,
-            modifier = Modifier.testTag("sign_out_button"),
-          ) {
-            Icon(
-              imageVector = Icons.AutoMirrored.Filled.Logout,
-              contentDescription = stringResource(R.string.cd_sign_out),
               tint = MaterialTheme.colorScheme.onSurfaceVariant,
             )
           }

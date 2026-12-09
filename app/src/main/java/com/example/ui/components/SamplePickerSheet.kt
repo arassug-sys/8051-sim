@@ -18,7 +18,7 @@ import androidx.compose.foundation.lazy.items
 import androidx.compose.foundation.rememberScrollState
 import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.material.icons.Icons
-import androidx.compose.material.icons.filled.CloudDone
+import androidx.compose.material.icons.filled.Bookmark
 import androidx.compose.material.icons.filled.DeleteOutline
 import androidx.compose.material.icons.filled.NoteAdd
 import androidx.compose.material3.CircularProgressIndicator
@@ -64,7 +64,7 @@ private val sampleCategories = listOf(
 @Composable
 fun SamplePickerSheet(
   selectedSampleId: String,
-  activeSavedProgramId: String?,
+  activeSavedProgramId: Long?,
   savedProgramsState: SavedProgramsUiState,
   onSelectSample: (ProgramSample) -> Unit,
   onSelectSavedProgram: (SavedProgram) -> Unit,
@@ -111,7 +111,7 @@ fun SamplePickerSheet(
             color = MaterialTheme.colorScheme.onSurface,
           )
           Text(
-            text = "Open your cloud-saved programs or Ex.No.1–12 lab demos.",
+            text = "Open your saved programs or Ex.No.1–12 lab demos.",
             style = MaterialTheme.typography.bodySmall,
             color = MaterialTheme.colorScheme.onSurfaceVariant,
           )
@@ -237,7 +237,7 @@ fun SamplePickerSheet(
                         color = MaterialTheme.colorScheme.onSurface,
                       )
                       Text(
-                        text = "Write 8051 assembly in the editor and tap Save to store it here in your cloud workspace.",
+                        text = "Write 8051 assembly in the editor and tap Save to store it on this device.",
                         style = MaterialTheme.typography.bodySmall,
                         color = MaterialTheme.colorScheme.onSurfaceVariant,
                       )
@@ -274,7 +274,7 @@ fun SamplePickerSheet(
                       horizontalArrangement = Arrangement.spacedBy(8.dp),
                     ) {
                       Icon(
-                        imageVector = Icons.Filled.CloudDone,
+                        imageVector = Icons.Filled.Bookmark,
                         contentDescription = null,
                         tint = MaterialTheme.colorScheme.primary,
                         modifier = Modifier.size(18.dp),

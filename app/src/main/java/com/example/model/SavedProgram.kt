@@ -1,18 +1,13 @@
 package com.example.model
 
-import androidx.annotation.Keep
-import com.google.firebase.Timestamp
-import com.google.firebase.firestore.DocumentId
-import com.google.firebase.firestore.IgnoreExtraProperties
-import com.google.firebase.firestore.ServerTimestamp
+import androidx.room.Entity
+import androidx.room.PrimaryKey
 
-@Keep
-@IgnoreExtraProperties
+@Entity(tableName = "saved_programs")
 data class SavedProgram(
-  @DocumentId val id: String = "",
-  val userId: String = "",
-  val title: String = "",
-  val code: String = "",
-  @ServerTimestamp val createdAt: Timestamp? = null,
-  @ServerTimestamp val updatedAt: Timestamp? = null,
+  @PrimaryKey(autoGenerate = true) val id: Long = 0L,
+  val title: String,
+  val code: String,
+  val createdAt: Long = System.currentTimeMillis(),
+  val updatedAt: Long = System.currentTimeMillis(),
 )

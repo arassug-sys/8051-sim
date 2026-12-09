@@ -108,7 +108,7 @@ fun DeleteProgramDialog(
     },
     text = {
       Text(
-        text = "Permanently delete \"$programTitle\" from your saved cloud programs? This cannot be undone.",
+        text = "Permanently delete \"$programTitle\" from your saved programs? This cannot be undone.",
         style = MaterialTheme.typography.bodyMedium,
         color = MaterialTheme.colorScheme.onSurfaceVariant,
       )
